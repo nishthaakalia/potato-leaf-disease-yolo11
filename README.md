@@ -8,6 +8,8 @@
 
 A **computer vision project for plant disease detection**. It fine-tunes the **YOLO11 nano image classifier** (Ultralytics) on the potato classes of the public **PlantVillage** dataset to tell **early blight**, **late blight** and **healthy** potato leaves apart. Before training it checks the images for near-duplicate leakage and uses a group-aware train/validation/test split. It reports metrics on a **held-out test set** and explains predictions with **Grad-CAM** heatmaps.
 
+> Built during the **Joint Certificate Programme in AI & ML (IIT Ropar × NIELIT Ropar)**.
+
 **[Open the interactive explorer →](https://nishthaakalia.github.io/potato-leaf-disease-yolo11/)**
 
 ## Results (from `python run.py`, seed 42, CPU)
@@ -79,9 +81,11 @@ tests/                     pytest suite
 
 ## Related research and computer vision projects
 
+From the same programme: the capstone project and other projects built during the course.
+
 | Project | What it shows |
 |---|---|
-| [Brain Tumour MRI Classification](https://github.com/nishthaakalia/brain-tumor-mri-classification) · [demo](https://nishthaakalia.github.io/brain-tumor-mri-classification/) | Leakage-aware, calibrated, explainable EfficientNet-B0 on 4-class brain MRI |
+| [Brain Tumour MRI Classification](https://github.com/nishthaakalia/brain-tumor-mri-classification) · [demo](https://nishthaakalia.github.io/brain-tumor-mri-classification/) | **Capstone project.** Leakage-aware, calibrated, explainable EfficientNet-B0 on 4-class brain MRI |
 | [BEED EEG Seizure-Type Study](https://github.com/nishthaakalia/beed-ml-study) · [demo](https://nishthaakalia.github.io/beed-ml-study/) | Provenance audit and leakage-aware benchmark on an EEG epilepsy dataset |
 | [Pan-Cancer Tumour-Type Classification](https://github.com/nishthaakalia/pan-cancer-classification) · [demo](https://nishthaakalia.github.io/pan-cancer-classification/) | Leakage, calibration and conformal reliability on TCGA RNA-Seq |
 

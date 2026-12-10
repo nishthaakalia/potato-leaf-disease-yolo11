@@ -1,5 +1,5 @@
 [
- {"repo":"brain-tumor-mri-classification","title":"Brain Tumour MRI Classification","role":"Research projects","blurb":"Leakage-aware, calibrated and explainable EfficientNet-B0 for 4-class brain tumour MRI, with 6 sanity-checked XAI methods and an in-browser ONNX demo."},
- {"repo":"beed-ml-study","title":"BEED EEG Seizure-Type Study","role":"Research projects","blurb":"Provenance audit and leakage-aware benchmark of seizure-type classifiers on the Bangalore EEG Epilepsy Dataset, with a results explorer."},
- {"repo":"pan-cancer-classification","title":"Pan-Cancer Tumour-Type Classification","role":"Research projects","blurb":"Leakage, equivalence, calibration and conformal reliability on UCI TCGA RNA-Seq, with an interactive results explorer."}
+ {"repo":"brain-tumor-mri-classification","title":"Brain Tumour MRI Classification","role":"Capstone project","blurb":"Leakage-aware, calibrated and explainable EfficientNet-B0 for 4-class brain tumour MRI, with 6 sanity-checked XAI methods and an in-browser ONNX demo."},
+ {"repo":"beed-ml-study","title":"BEED EEG Seizure-Type Study","role":"Also built during the course","blurb":"Provenance audit and leakage-aware benchmark of seizure-type classifiers on the Bangalore EEG Epilepsy Dataset, with a results explorer."},
+ {"repo":"pan-cancer-classification","title":"Pan-Cancer Tumour-Type Classification","role":"Also built during the course","blurb":"Leakage, equivalence, calibration and conformal reliability on UCI TCGA RNA-Seq, with an interactive results explorer."}
 ]
