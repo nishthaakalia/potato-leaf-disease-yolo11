@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Potato Leaf Disease Classification with YOLO11 · Nishtha Kalia</title>
+<meta name="description" content="Potato leaf disease classification with YOLO11 (Ultralytics): early blight, late blight and healthy leaves from PlantVillage, leakage-checked split, held-out test metrics and Grad-CAM explanations. By Nishtha Kalia.">
+<meta name="keywords" content="computer vision, plant disease detection, potato leaf disease, YOLO11, Ultralytics, image classification, transfer learning, Grad-CAM, explainable AI, PlantVillage, agriculture AI, deep learning, Nishtha Kalia">
+<meta name="author" content="Nishtha Kalia">
+<meta property="og:title" content="Potato Leaf Disease Classification with YOLO11 · Nishtha Kalia">
+<meta property="og:description" content="Potato leaf disease classification with YOLO11 (Ultralytics): early blight, late blight and healthy leaves from PlantVillage, leakage-checked split, held-out test metrics and Grad-CAM explanations. By Nishtha Kalia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nishthaakalia.github.io/potato-leaf-disease-yolo11/">
+<meta property="og:image" content="https://nishthaakalia.github.io/potato-leaf-disease-yolo11/docs/screenshots/site_top.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nishthaakalia.github.io/potato-leaf-disease-yolo11/">
+<link rel="icon" type="image/svg+xml" href="web/favicon.svg">
+<link rel="stylesheet" href="web/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Potato Leaf Disease Classification with YOLO11", "description": "Potato leaf disease classification with YOLO11 (Ultralytics): early blight, late blight and healthy leaves from PlantVillage, leakage-checked split, held-out test metrics and Grad-CAM explanations. By Nishtha Kalia.", "author": {"@type": "Person", "name": "Nishtha Kalia", "url": "https://nishthaakalia.github.io/"}, "codeRepository": "https://github.com/nishthaakalia/potato-leaf-disease-yolo11", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "Python"}</script>
+</head>
+<body>
+<header class="hero">
+  <span class="mono" aria-hidden="true">NK</span>
+  <p class="series">Research &amp; Computer Vision Projects</p>
+  <h1>Potato Leaf Disease Classification with YOLO11</h1>
+  <p class="sub">Early blight, late blight or healthy? A YOLO11 nano classifier fine-tuned on PlantVillage potato leaves, with a leakage-checked split, held-out testing and Grad-CAM explanations.</p>
+  <div class="badges">
+    <a class="badge primary" href="#overview">Open the dashboard</a>
+    <a class="badge" href="https://github.com/nishthaakalia/potato-leaf-disease-yolo11">GitHub repository</a>
+    
+    <a class="badge" href="https://nishthaakalia.github.io/">Portfolio</a>
+  </div>
+</header>
+<nav class="top"><a href="#overview">Results</a><a href="#training">Training</a><a href="#evaluation">Evaluation</a><a href="#gallery">Gallery</a><a href="#data">Method</a><a href="#run">Run it</a><a href="#related">Related</a></nav>
+<main>
+<p class="disclaim">Computer vision project completed during the IIT Ropar × NIELIT Ropar 6-Month Industrial Training and Certification Program in AI &amp; ML.</p>
+
+<section id="overview"><h2>Results<small>YOLO11n-cls fine-tuned for 5 epochs at 224 px on CPU; held-out test set never seen in training or model selection</small></h2><div class="grid" id="kpis"></div></section>
+<section id="training"><h2>Training<small>Per-epoch validation top-1 and losses from the Ultralytics run log</small></h2><div id="curve"></div><div id="histTable"></div></section>
+<section id="evaluation"><h2>Held-out test evaluation<small>Confusion matrix and per-class metrics</small></h2><div class="figs"><div id="cm"></div><div id="pc"></div></div></section>
+<section id="gallery"><h2>Sample predictions with Grad-CAM<small>Test images; Grad-CAM on the last backbone block (7×7 grid, upsampled). Click a card to toggle the heatmap.</small></h2>
+<div class="controls"><label>Show <select id="gF"><option value="all">All samples</option><option value="wrong">Misclassified only</option><option value="Early_Blight">True: Early blight</option><option value="Late_Blight">True: Late blight</option><option value="Healthy">True: Healthy</option></select></label>
+<label><input type="checkbox" id="gCam" checked> Grad-CAM overlay</label></div><div class="gal" id="gal"></div></section>
+<section id="data"><h2>Data and method</h2><ul>
+<li><b>Data</b>: the three potato classes of PlantVillage (Early blight 1,000, Late blight 1,000, Healthy 152 images; lab-style photos on plain backgrounds).</li>
+<li><b>Leakage check</b>: 64-bit difference hashes on every image, near-duplicates (Hamming distance ≤ 4) grouped, and a stratified <b>group</b> split 70/15/15 so no near-duplicate group crosses splits.</li>
+<li><b>Model</b>: ImageNet-pretrained YOLO11n-cls (1.5M parameters), Ultralytics defaults (AdamW, auto learning rate), seed 42, deterministic CPU training.</li>
+<li><b>Limitations</b>: PlantVillage images are taken under controlled conditions, so accuracy on field photos will be lower. Healthy has only 23 test images. Results come from a single seed.</li></ul>
+<div class="figs"><figure><img src="outputs/figures/training_curves.png" alt="Training and validation curves" loading="lazy"><figcaption>Training curves</figcaption></figure>
+<figure><img src="outputs/figures/confusion_matrix.png" alt="Held-out test confusion matrix" loading="lazy"><figcaption>Test confusion matrix</figcaption></figure>
+<figure><img src="outputs/figures/yolo_train_batch0.jpg" alt="Augmented training batch from Ultralytics" loading="lazy"><figcaption>Augmented training batch</figcaption></figure></div></section>
+<section id="run"><h2>Run it yourself</h2><pre><code>git clone https://github.com/nishthaakalia/potato-leaf-disease-yolo11
+cd potato-leaf-disease-yolo11
+pip install -r requirements.txt
+python run.py      # fetches the potato images (~40 MB), audits, splits, trains 5 epochs on CPU (~1 min), evaluates, writes outputs/
+pytest -q</code></pre></section>
+
+<section id="related">
+  <h2>Related research and computer vision projects<small>Also completed during the IIT Ropar × NIELIT Ropar AI &amp; ML programme.</small></h2>
+  <div class="grid" id="relatedGrid"></div>
+  <p class="kn">More of my work: <a href="https://github.com/nishthaakalia">GitHub profile</a> · <a href="https://nishthaakalia.github.io/">Portfolio website</a></p>
+</section>
+<p class="note">Data: PlantVillage potato subset; the PlantVillage leaf images are published under CC0 1.0 on Mendeley Data (<a href='https://doi.org/10.17632/tywbtsjrjv.1'>doi:10.17632/tywbtsjrjv.1</a>). Images are fetched from the public PlantVillage-Dataset GitHub mirror at a pinned commit and are not redistributed here. Model: Ultralytics YOLO11 (AGPL-3.0).</p>
+</main>
+<footer>
+  Code and documentation: MIT © 2026 Nishtha Kalia · Datasets keep their original licences ·
+  <a href="https://github.com/nishthaakalia/potato-leaf-disease-yolo11">GitHub</a> · <a href="https://github.com/nishthaakalia">Profile</a> · <a href="https://nishthaakalia.github.io/">Portfolio</a>
+</footer>
+<script>const CLUSTER = [{"repo": "brain-tumor-mri-classification", "title": "Brain Tumour MRI Classification", "role": "IIT Ropar \u00d7 NIELIT Ropar AI & ML programme", "blurb": "Leakage-aware, calibrated and explainable EfficientNet-B0 for 4-class brain tumour MRI, with 6 sanity-checked XAI methods and an in-browser ONNX demo."}, {"repo": "beed-ml-study", "title": "BEED EEG Seizure-Type Study", "role": "IIT Ropar \u00d7 NIELIT Ropar AI & ML programme", "blurb": "Provenance audit and leakage-aware benchmark of seizure-type classifiers on the Bangalore EEG Epilepsy Dataset, with a results explorer."}, {"repo": "pan-cancer-classification", "title": "Pan-Cancer Tumour-Type Classification", "role": "IIT Ropar \u00d7 NIELIT Ropar AI & ML programme", "blurb": "Leakage, equivalence, calibration and conformal reliability on UCI TCGA RNA-Seq, with an interactive results explorer."}]; const SELF = "potato-leaf-disease-yolo11";</script>
+<script src="web/common.js"></script>
+<script src="web/data.js"></script>
+<script src="web/app.js"></script>
+<script>related(document.getElementById("relatedGrid"), CLUSTER, SELF);</script>
+</body>
+</html>

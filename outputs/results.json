@@ -1,0 +1,333 @@
+{
+  "dataset": "PlantVillage potato subset (3 classes); CC0 1.0 via Mendeley Data doi:10.17632/tywbtsjrjv.1; images from the PlantVillage-Dataset GitHub mirror at commit 7f7ecc7",
+  "classes": [
+    "Early_Blight",
+    "Healthy",
+    "Late_Blight"
+  ],
+  "audit": {
+    "images": 2152,
+    "near_duplicate_pairs": 1,
+    "groups": 2151,
+    "cross_split_groups": 0
+  },
+  "split_counts": {
+    "test": {
+      "Early_Blight": 150,
+      "Healthy": 23,
+      "Late_Blight": 150
+    },
+    "train": {
+      "Early_Blight": 700,
+      "Healthy": 106,
+      "Late_Blight": 700
+    },
+    "val": {
+      "Early_Blight": 150,
+      "Healthy": 23,
+      "Late_Blight": 150
+    }
+  },
+  "training": {
+    "model": "YOLO11n-cls (ImageNet-pretrained)",
+    "epochs": 5,
+    "imgsz": 224,
+    "history": [
+      {
+        "epoch": 1,
+        "time": 13.1357,
+        "train/loss": 0.37999,
+        "metrics/accuracy_top1": 0.99381,
+        "metrics/accuracy_top5": 1,
+        "val/loss": 0.03169,
+        "lr/pg0": 0.000471319,
+        "lr/pg1": 0.000471319,
+        "lr/pg2": 0.000471319
+      },
+      {
+        "epoch": 2,
+        "time": 25.281,
+        "train/loss": 0.11558,
+        "metrics/accuracy_top1": 0.97214,
+        "metrics/accuracy_top5": 1,
+        "val/loss": 0.05623,
+        "lr/pg0": 0.000760017,
+        "lr/pg1": 0.000760017,
+        "lr/pg2": 0.000760017
+      },
+      {
+        "epoch": 3,
+        "time": 37.4639,
+        "train/loss": 0.14402,
+        "metrics/accuracy_top1": 0.98142,
+        "metrics/accuracy_top5": 1,
+        "val/loss": 0.04251,
+        "lr/pg0": 0.000860088,
+        "lr/pg1": 0.000860088,
+        "lr/pg2": 0.000860088
+      },
+      {
+        "epoch": 4,
+        "time": 48.5412,
+        "train/loss": 0.12195,
+        "metrics/accuracy_top1": 0.97214,
+        "metrics/accuracy_top5": 1,
+        "val/loss": 0.05986,
+        "lr/pg0": 0.000580174,
+        "lr/pg1": 0.000580174,
+        "lr/pg2": 0.000580174
+      },
+      {
+        "epoch": 5,
+        "time": 59.695,
+        "train/loss": 0.08599,
+        "metrics/accuracy_top1": 0.9969,
+        "metrics/accuracy_top5": 1,
+        "val/loss": 0.01354,
+        "lr/pg0": 0.000297232,
+        "lr/pg1": 0.000297232,
+        "lr/pg2": 0.000297232
+      }
+    ]
+  },
+  "metrics": {
+    "test_images": 323,
+    "test_top1": 0.9969040247678018,
+    "test_macro_f1": 0.9977777530861452,
+    "val_top1_final_epoch": 0.9969,
+    "cpu_ms_per_image": 4.5,
+    "per_class": {
+      "Early_Blight": {
+        "precision": 0.9933774834437086,
+        "recall": 1.0,
+        "f1-score": 0.9966777408637874,
+        "support": 150.0
+      },
+      "Healthy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 23.0
+      },
+      "Late_Blight": {
+        "precision": 1.0,
+        "recall": 0.9933333333333333,
+        "f1-score": 0.9966555183946488,
+        "support": 150.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        150,
+        0,
+        0
+      ],
+      [
+        0,
+        23,
+        0
+      ],
+      [
+        1,
+        0,
+        149
+      ]
+    ],
+    "misclassified": 1
+  },
+  "gallery": [
+    {
+      "file": "s00.jpg",
+      "true": "Early_Blight",
+      "pred": "Early_Blight",
+      "confidence": 0.9904406070709229,
+      "probs": [
+        0.9904,
+        0.0002,
+        0.0094
+      ],
+      "correct": true
+    },
+    {
+      "file": "s01.jpg",
+      "true": "Early_Blight",
+      "pred": "Early_Blight",
+      "confidence": 0.9999994039535522,
+      "probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "correct": true
+    },
+    {
+      "file": "s02.jpg",
+      "true": "Early_Blight",
+      "pred": "Early_Blight",
+      "confidence": 0.9986642599105835,
+      "probs": [
+        0.9987,
+        0.0001,
+        0.0012
+      ],
+      "correct": true
+    },
+    {
+      "file": "s03.jpg",
+      "true": "Early_Blight",
+      "pred": "Early_Blight",
+      "confidence": 0.9999939203262329,
+      "probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "correct": true
+    },
+    {
+      "file": "s04.jpg",
+      "true": "Early_Blight",
+      "pred": "Early_Blight",
+      "confidence": 1.0,
+      "probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "correct": true
+    },
+    {
+      "file": "s05.jpg",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "confidence": 0.9956461787223816,
+      "probs": [
+        0.0001,
+        0.9956,
+        0.0043
+      ],
+      "correct": true
+    },
+    {
+      "file": "s06.jpg",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "confidence": 0.9950726628303528,
+      "probs": [
+        0.0004,
+        0.9951,
+        0.0045
+      ],
+      "correct": true
+    },
+    {
+      "file": "s07.jpg",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "confidence": 0.9934877157211304,
+      "probs": [
+        0.0004,
+        0.9935,
+        0.0062
+      ],
+      "correct": true
+    },
+    {
+      "file": "s08.jpg",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "confidence": 0.9958743453025818,
+      "probs": [
+        0.0001,
+        0.9959,
+        0.004
+      ],
+      "correct": true
+    },
+    {
+      "file": "s09.jpg",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "confidence": 0.9809244871139526,
+      "probs": [
+        0.0004,
+        0.9809,
+        0.0187
+      ],
+      "correct": true
+    },
+    {
+      "file": "s10.jpg",
+      "true": "Late_Blight",
+      "pred": "Late_Blight",
+      "confidence": 0.9999524354934692,
+      "probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "correct": true
+    },
+    {
+      "file": "s11.jpg",
+      "true": "Late_Blight",
+      "pred": "Late_Blight",
+      "confidence": 1.0,
+      "probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "correct": true
+    },
+    {
+      "file": "s12.jpg",
+      "true": "Late_Blight",
+      "pred": "Late_Blight",
+      "confidence": 0.9967947602272034,
+      "probs": [
+        0.0029,
+        0.0003,
+        0.9968
+      ],
+      "correct": true
+    },
+    {
+      "file": "s13.jpg",
+      "true": "Late_Blight",
+      "pred": "Late_Blight",
+      "confidence": 0.7861902117729187,
+      "probs": [
+        0.0054,
+        0.2084,
+        0.7862
+      ],
+      "correct": true
+    },
+    {
+      "file": "s14.jpg",
+      "true": "Late_Blight",
+      "pred": "Late_Blight",
+      "confidence": 0.9999815225601196,
+      "probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "correct": true
+    },
+    {
+      "file": "s15.jpg",
+      "true": "Late_Blight",
+      "pred": "Early_Blight",
+      "confidence": 0.7426873445510864,
+      "probs": [
+        0.7427,
+        0.0007,
+        0.2566
+      ],
+      "correct": false
+    }
+  ],
+  "runtime_seconds": 67.0
+}

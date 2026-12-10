@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Potato Leaf Disease Classification with YOLO11"
+abstract: "YOLO11n-cls fine-tuned on the PlantVillage potato classes (early blight, late blight, healthy) with a leakage-checked group split, held-out test evaluation and Grad-CAM explanations."
+type: software
+authors:
+  - family-names: Kalia
+    given-names: Nishtha
+version: 1.0.0
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/nishthaakalia/potato-leaf-disease-yolo11"
+url: "https://nishthaakalia.github.io/potato-leaf-disease-yolo11/"
+keywords:
+  - computer vision
+  - plant disease detection
+  - YOLO11
+  - image classification
+  - Grad-CAM
+  - agriculture AI
