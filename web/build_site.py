@@ -36,7 +36,7 @@ sitegen.build(
     "Potato leaf disease classification with YOLO11 (Ultralytics): early blight, late blight and healthy leaves from PlantVillage, leakage-checked split, held-out test metrics and Grad-CAM explanations. By Nishtha Kalia.",
     [("overview", "Results"), ("training", "Training"), ("evaluation", "Evaluation"), ("gallery", "Gallery"), ("data", "Method"), ("run", "Run it")],
     BODY,
-    "Computer vision project completed during the IIT Ropar × NIELIT Ropar 6-Month Industrial Training and Certification Program in AI &amp; ML.",
+    "",
     "Data: PlantVillage potato subset; the PlantVillage leaf images are published under CC0 1.0 on Mendeley Data (<a href='https://doi.org/10.17632/tywbtsjrjv.1'>doi:10.17632/tywbtsjrjv.1</a>). Images are fetched from the public PlantVillage-Dataset GitHub mirror at a pinned commit and are not redistributed here. Model: Ultralytics YOLO11 (AGPL-3.0).",
 )
 p = ROOT / "index.html"
@@ -44,9 +44,10 @@ s = p.read_text()
 research = json.loads((ROOT / "web" / "research.json").read_text())
 s = s.replace('<p class="series">Industry Experience Series</p>', '<p class="series">Research &amp; Computer Vision Projects</p>')
 s = s.replace("Related projects: Industry Experience Series<small>Independent projects, each demonstrating the skills from one role on my resume.</small>",
-              "Related research and computer vision projects<small>Also completed during the IIT Ropar × NIELIT Ropar AI &amp; ML programme.</small>")
+              "Related research and computer vision projects")
 s = s.replace('<a href="#related">Series</a>', '<a href="#related">Related</a>')
 s = s.replace(s[s.index("const CLUSTER = "):s.index("; const SELF")], "const CLUSTER = " + json.dumps(research))
 s = s.replace("<i>Skills from: ${p.role}</i>", "<i>${p.role}</i>")
+s = s.replace('<p class="disclaim"></p>\n\n', '')
 p.write_text(s)
 print("index.html written")

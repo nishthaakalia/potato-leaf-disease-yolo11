@@ -8,8 +8,6 @@
 
 A **computer vision project for plant disease detection**. It fine-tunes the **YOLO11 nano image classifier** (Ultralytics) on the potato classes of the public **PlantVillage** dataset to tell **early blight**, **late blight** and **healthy** potato leaves apart. Before training it checks the images for near-duplicate leakage and uses a group-aware train/validation/test split. It reports metrics on a **held-out test set** and explains predictions with **Grad-CAM** heatmaps.
 
-> Computer vision project completed during the **IIT Ropar × NIELIT Ropar 6-Month Industrial Training and Certification Program in AI & ML**.
-
 **[Open the interactive explorer →](https://nishthaakalia.github.io/potato-leaf-disease-yolo11/)**
 
 ## Results (from `python run.py`, seed 42, CPU)
@@ -80,8 +78,6 @@ tests/                     pytest suite
 - **Code**: MIT © Nishtha Kalia. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
 
 ## Related research and computer vision projects
-
-Also completed during the IIT Ropar × NIELIT Ropar AI & ML programme:
 
 | Project | What it shows |
 |---|---|
